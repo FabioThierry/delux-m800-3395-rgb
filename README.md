@@ -12,13 +12,18 @@ A leitura pelo receptor foi confirmada na unidade testada. Durante a gravação 
 
 Capturas da interface GTK com dados de exemplo.
 
-| DPI e sensor | Iluminação RGB |
-| --- | --- |
-| ![Ajustes de DPI, taxa de consulta e sensor](docs/screenshots/dpi.png) | ![Controles de efeito, cor, brilho e velocidade do RGB](docs/screenshots/rgb.png) |
+![Ajustes de DPI, taxa de consulta e sensor](docs/screenshots/dpi.png)
 
-| Botões e atalhos | Configurações avançadas |
-| --- | --- |
-| ![Remapeamento de botões e acesso ao editor de macros](docs/screenshots/botoes.png) | ![Temporizadores, debounce, Angle Snap e Ripple Control](docs/screenshots/avancado.png) |
+<details>
+<summary>Iluminação, botões e configurações avançadas</summary>
+
+![Controles de efeito, cor, brilho e velocidade do RGB](docs/screenshots/rgb.png)
+
+![Remapeamento de botões e acesso ao editor de macros](docs/screenshots/botoes.png)
+
+![Temporizadores, debounce, Angle Snap e Ripple Control](docs/screenshots/avancado.png)
+
+</details>
 
 ![Editor de macros com quatro eventos de teclado](docs/screenshots/macros.png)
 

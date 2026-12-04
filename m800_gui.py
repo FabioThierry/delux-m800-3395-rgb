@@ -203,12 +203,10 @@ class MouseControlApp(Gtk.Window):
         self.load_data_async()
 
     def apply_dark_theme(self):
+        Gtk.Settings.get_default().set_property("gtk-application-prefer-dark-theme", True)
         css = """
-        window { background-color: #1e1e24; color: #f0f0f0; }
-        notebook { background-color: #24242d; border-radius: 8px; }
         tab { padding: 6px 12px; font-weight: bold; }
         button { border-radius: 6px; padding: 6px 14px; }
-        .suggested-action { background-color: #3f68e0; color: white; font-weight: bold; }
         scale { margin: 4px 0; }
         """
         provider = Gtk.CssProvider()
