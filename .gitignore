@@ -5,6 +5,7 @@ __pycache__/
 *.pyc
 
 # Arquivos locais de análise e distribuição do fabricante
+/arquivos-locais/
 *.exe
 *.dll
 *.bin
