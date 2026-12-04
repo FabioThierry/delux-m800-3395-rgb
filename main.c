@@ -1,3 +1,5 @@
+#define BUTTONS_IMPLEMENTATION
+#define KEYS_IMPLEMENTATION
 #include <libusb-1.0/libusb.h>
 #include <stdio.h>
 #include <stdint.h>
@@ -6,6 +8,7 @@
 #include <assert.h>
 #include "buttons.h"
 #include "keys.h"
+#include "xenta.h"
 #define M800_PRO_VID 0x248a
 #define M800_PRO_PID 0x5b2f
 #define M800_PRO_WIRED_PID 0x5b2e
@@ -21,19 +24,28 @@ enum PollingRate {
 
 void
 usage() {
-    printf("m800pro-drv <command> <args>\n");
+    printf("m800pro-drv [--m800-rgb] <command> <args>\n");
     printf("commands:\n");
     printf("\tlist-keys\n");
     printf("\tlist-buttons\n");
     printf("\tcharge\n");
+    printf("\tget-config\n");
+    printf("\tget-bindings\n");
+    printf("\tset\tlight\t\t0-11 [brilho 1-8] [velocidade 4-8] [RRGGBB]\n");
+    printf("\tset\tlight-timeout\t1-60 (M800 RGB)\n");
+    printf("\tset\tangle-snap\ton/off (M800 RGB)\n");
+    printf("\tset\tripple-control\ton/off (M800 RGB)\n");
     printf("\tset\tpoll\t\t(125/250/500/1000)\n");
-    printf("\tset\tpowerdown-time\t3-10\n");
+    printf("\tset\tpowerdown-time\t3-10 (M800 RGB: 1-60)\n");
     printf("\tset\tdebounce-time\t0-30\n");
     printf("\tset\tdpi\t\t0-26000 0-26000 0-26000 0-26000 0-26000\n");
     printf("\tset\tdpi-colors\tff00ff 00ff00 ffffff ff0000 0000ff\n");
     printf("\tset\tLOD\t\t1/2\n");
     printf("\tset\tmotion-wakeup\ton/off\n");
+    printf("\tset\tmotion-sync\ton/off (Xenta)\n");
     printf("\tbind\t<btn>\t\t<key>\t\n");
+    printf("\tmacro\t<btn>\t\t+tecla:ms -tecla:ms ... (M800 RGB por cabo)\n");
+    printf("\n--m800-rgb seleciona o M800 3395 RGB por cabo (1d57:fa7d) ou receptor (1d57:fa60).\n");
 }
 int
 set_polling_rate(libusb_device_handle *dev_handle, int packet_id, int polling_rate) {
@@ -112,7 +124,7 @@ set_dpi(libusb_device_handle *dev_handle, int packet_id, int dpi[5]) {
             payload[payloadi + 1]   = (dpival >> 8) & 0xFF;
         }
     }
-    int n = libusb_control_transfer(dev_handle, 0x21, 0x9, 0x30c, 1, payload, 33, 0);
+    libusb_control_transfer(dev_handle, 0x21, 0x9, 0x30c, 1, payload, 33, 0);
     return 0;
 }
 int
@@ -147,7 +159,7 @@ find_key(char *name) {
 }
 int
 bind_key(int argc, char **argv, libusb_device_handle *dev_handle, int packet_id) {
-    if(argc < 2) {
+    if(argc < 2 || strcmp(argv[1], "--help") == 0) {
         usage(); 
         return -1;
     }
@@ -336,11 +348,17 @@ main(int argc, char **argv) {
         usage();
         return 0;
     }
+    if(strcmp(argv[1], "--m800-rgb") == 0) {
+        return xenta_main(argc - 1, argv + 1, 1);
+    }
+    if(xenta_present()) {
+        return xenta_main(argc, argv, 0);
+    }
     libusb_context *ctx = NULL;
     int ret = libusb_init(&ctx);
     if (ret != LIBUSB_SUCCESS) {
-        printf("ERROR: %i %i\n", ret, __LINE__);
-        return 0;
+        eprintf("ERROR: %i %i\n", ret, __LINE__);
+        return 1;
     }
     libusb_device *needed_device = NULL;
     libusb_device **list = NULL;

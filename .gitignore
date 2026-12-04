@@ -1,2 +1,22 @@
 m800pro-drv
 .ccls-cache
+
+__pycache__/
+*.pyc
+
+# Arquivos locais de análise e distribuição do fabricante
+*.exe
+*.dll
+*.bin
+*.zip
+*.rar
+*.7z
+/DELUX Gaming Driver/
+/M800/
+/M800 */
+/M900 */
+/M900Pro */
+/firmware/
+/delux_downloads/
+/session-*.md
+/PACOTES.md

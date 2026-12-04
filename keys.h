@@ -1,8 +1,15 @@
+#ifndef KEYS_H
+#define KEYS_H
+
 typedef struct {
     const char          name[64];
     const unsigned char id[3];
 } Key;
-Key keys[] = {
+
+#define KEYS_COUNT 31
+
+#ifdef KEYS_IMPLEMENTATION
+Key keys[KEYS_COUNT] = {
     {.name = "LeftClick", 			.id = {0x10, 0x01, 0x00}},
     {.name = "RightClick", 			.id = {0x10, 0x02, 0x00}},
     {.name = "MiddleClick", 		.id = {0x10, 0x04, 0x00}},
@@ -35,4 +42,8 @@ Key keys[] = {
     {.name = "Disable", 			.id = {0x00, 0x00, 0x00}},
     {.name = "TrippleClick", 		.id = {0x30, 0x32, 0x03}},
 };
-#define KEYS_COUNT sizeof(keys) / sizeof(Key)
+#else
+extern Key keys[KEYS_COUNT];
+#endif
+
+#endif
