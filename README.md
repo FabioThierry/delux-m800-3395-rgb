@@ -1,5 +1,6 @@
 # Delux M800 3395 RGB no Linux
 
+[English documentation](README.en.md)
 Painel GTK 3 e CLI para configurar o **Delux M800 3395 RGB** com firmware original **Ver11.02**. O painel permite ajustar DPI e suas cores, taxa de consulta, LOD, Motion Sync, Angle Snap, Ripple Control, iluminação RGB, debounce, temporizadores e funções dos botões. A bateria é exibida quando há telemetria disponível.
 
 O painel usa o cabo USB (`1d57:fa7d`) ou o receptor 2,4 GHz (`1d57:fa60`). O PID do receptor é compartilhado com outros mouses. O CLI espera um relatório que identifique o M800 antes de configurar o receptor. A comunicação Bluetooth ainda está pendente. O CLI mantém o backend original dos modelos `248a:5b2e` e `248a:5b2f`.
