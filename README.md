@@ -8,6 +8,20 @@ O receptor testado reporta a revisão `01.14` e opera em USB Full-Speed. Seu end
 
 A leitura pelo receptor foi confirmada na unidade testada. Durante a gravação de teste, houve respostas intermitentes na releitura de configurações. Use o cabo USB se precisar de uma conexão estável para aplicar um perfil completo.
 
+## Telas do painel
+
+Capturas da interface GTK com dados de exemplo.
+
+| DPI e sensor | Iluminação RGB |
+| --- | --- |
+| ![Ajustes de DPI, taxa de consulta e sensor](docs/screenshots/dpi.png) | ![Controles de efeito, cor, brilho e velocidade do RGB](docs/screenshots/rgb.png) |
+
+| Botões e atalhos | Configurações avançadas |
+| --- | --- |
+| ![Remapeamento de botões e acesso ao editor de macros](docs/screenshots/botoes.png) | ![Temporizadores, debounce, Angle Snap e Ripple Control](docs/screenshots/avancado.png) |
+
+![Editor de macros com quatro eventos de teclado](docs/screenshots/macros.png)
+
 ## Instalação
 
 Instale as dependências da sua distribuição.
